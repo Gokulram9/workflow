@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="HEO - Hardwork, Efficient, Organised. Manage your projects and tasks efficiently with our modern platform.">
+    <title>Login | HEO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: #0f172a;
+        }
+
+        .login-wrapper {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* ========== LEFT PANEL — Branding ========== */
+        .brand-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #312e81 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: brandPulse 4s ease-in-out infinite;
+        }
+
+        .brand-panel::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+            bottom: 10%;
+            right: 10%;
+            animation: brandPulse 5s ease-in-out infinite reverse;
+        }
+
+        @keyframes brandPulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 2;
+            padding: 48px;
+        }
+
+        .brand-logo {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            margin-bottom: 48px;
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+        }
+
+        .brand-acronym {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 48px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: baseline;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: brandSlideIn 0.7s ease forwards;
+        }
+
+        .brand-row:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+
+        .brand-row:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .brand-row:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+
+        @keyframes brandSlideIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .brand-initial {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #818cf8, #a78bfa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .brand-rest {
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.1;
+            opacity: 0;
+            animation: wordFadeIn 0.5s ease forwards;
+        }
+
+        .brand-row:nth-child(1) .brand-rest {
+            animation-delay: 0.8s;
+        }
+
+        .brand-row:nth-child(2) .brand-rest {
+            animation-delay: 1.1s;
+        }
+
+        .brand-row:nth-child(3) .brand-rest {
+            animation-delay: 1.4s;
+        }
+
+        @keyframes wordFadeIn {
+            0% {
+                opacity: 0;
+                letter-spacing: -0.2em;
+                filter: blur(6px);
+            }
+
+            100% {
+                opacity: 1;
+                letter-spacing: 0;
+                filter: blur(0);
+            }
+        }
+
+        .brand-tagline {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+            font-weight: 400;
+            line-height: 1.6;
+            max-width: 340px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 1.8s;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            from {
+                transform: translateY(12px);
+            }
+        }
+
+        .brand-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 48px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 2.1s;
+        }
+
+        .brand-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .brand-dots span:first-child {
+            background: #818cf8;
+            box-shadow: 0 0 12px rgba(129, 140, 248, 0.4);
+        }
+
+        /* ========== RIGHT PANEL — Form ========== */
+        .form-panel {
+            width: 520px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+            position: relative;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .form-header {
+            margin-bottom: 36px;
+        }
+
+        .form-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: #1e293b;
+            background: #f8fafc;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #818cf8;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #cbd5e1;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .form-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .form-options label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #6366f1;
+            cursor: pointer;
+        }
+
+        .form-options a {
+            font-size: 0.85rem;
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .form-options a:hover {
+            color: #4f46e5;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .form-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 28px 0;
+            color: #cbd5e1;
+            font-size: 0.8rem;
+        }
+
+        .form-divider::before,
+        .form-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .social-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .social-btn {
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .social-btn:hover {
+            border-color: #818cf8;
+            background: #f8fafc;
+        }
+
+        .form-footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .form-footer a {
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        .form-footer a:hover {
+            color: #4f46e5;
+        }
+
+        /* Register Section */
+        #register-section {
+            display: none;
+        }
+
+        #register-section .form-header h1 {
+            font-size: 1.5rem;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(129, 140, 248, 0.3);
+            border-radius: 50%;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 900px) {
+            .login-wrapper {
+                flex-direction: column;
+            }
+
+            .brand-panel {
+                flex: none;
+                height: 280px;
+                padding: 32px;
+            }
+
+            .brand-content {
+                padding: 24px;
+            }
+
+            .brand-initial,
+            .brand-rest {
+                font-size: 2rem;
+            }
+
+            .brand-logo {
+                margin-bottom: 24px;
+            }
+
+            .brand-tagline,
+            .brand-dots {
+                display: none;
+            }
+
+            .form-panel {
+                width: 100%;
+                flex: 1;
+                padding: 32px 24px;
+            }
+        }
+
+        /* Error shake animation */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-8px);
+            }
+
+            40% {
+                transform: translateX(8px);
+            }
+
+            60% {
+                transform: translateX(-4px);
+            }
+
+            80% {
+                transform: translateX(4px);
+            }
+        }
+
+        .shake {
+            animation: shake 0.4s ease;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 10000;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background: #10b981;
+            color: white;
+        }
+
+        .toast.error {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Loading spinner on button */
+        .btn-loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .btn-loading span::after {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <div class="login-wrapper">
+        <!-- LEFT — Brand Panel -->
+        <div class="brand-panel" id="brandPanel">
+            <div class="brand-content">
+                <div class="brand-logo">HEO</div>
+
+                <div class="brand-acronym">
+                    <div class="brand-row">
+                        <span class="brand-initial">H</span>
+                        <span class="brand-rest">ardwork</span>
+                    </div>
+                    <div class="brand-row">
+                        <span class="brand-initial">E</span>
+                        <span class="brand-rest">fficient</span>
+                    </div>
+                    <div class="brand-row">
+                        <span class="brand-initial">O</span>
+                        <span class="brand-rest">rganised</span>
+                    </div>
+                </div>
+
+                <p class="brand-tagline">
+                    A modern workflow platform built for teams who value discipline, efficiency, and structure.
+                </p>
+
+                <div class="brand-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT — Form Panel -->
+        <div class="form-panel">
+            <div class="form-container">
+
+                <!-- LOGIN FORM -->
+                <div id="login-form">
+                    <div class="form-header">
+                        <h1>Welcome back</h1>
+                        <p>Sign in to your HEO account to continue managing your workflows.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="name@company.com" aria-label="Email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" aria-label="Password">
+                    </div>
+
+                    <div class="form-options">
+                        <label>
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#">Forgot password?</a>
+                    </div>
+
+                    <button class="btn-primary" id="loginBtn" onclick="login()">
+                        <span>Sign In</span>
+                    </button>
+
+                    <div class="form-divider">or continue with</div>
+
+                    <div class="social-btns">
+                        <button class="social-btn">🔵 Google</button>
+                        <button class="social-btn">⬛ GitHub</button>
+                    </div>
+
+                    <div class="form-footer">
+                        Don't have an account? <a href="#" onclick="showRegister(); return false;">Create one</a>
+                    </div>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div id="register-section">
+                    <div class="form-header">
+                        <h1>Create your account</h1>
+                        <p>Join HEO and start organising your workflows like a pro.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" placeholder="John Doe" aria-label="Full Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" placeholder="name@company.com" aria-label="Email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Create a strong password"
+                            aria-label="Password">
+                    </div>
+
+                    <button class="btn-primary" id="registerBtn" onclick="register()">
+                        <span>Create Account</span>
+                    </button>
+
+                    <div class="form-footer" style="margin-top: 24px;">
+                        Already have an account? <a href="#" onclick="showLogin(); return false;">Sign In</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        // Check if already logged in
+        if (localStorage.getItem("token")) {
+            window.location.href = "dashboard.html";
+        }
+
+        // Floating particles
+        (function createParticles() {
+            const panel = document.getElementById('brandPanel');
+            for (let i = 0; i < 15; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.left = Math.random() * 100 + '%';
+                p.style.bottom = '-10px';
+                p.style.animationDuration = (6 + Math.random() * 8) + 's';
+                p.style.animationDelay = Math.random() * 6 + 's';
+                p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+                panel.appendChild(p);
+            }
+        })();
+
+        // Toast notification
+        function showToast(message, type = 'error') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type;
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        // Login
+        async function login() {
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const btn = document.getElementById("loginBtn");
+
+            if (!email || !password) {
+                showToast("Please fill in all fields", "error");
+                document.querySelector('.form-container').classList.add('shake');
+                setTimeout(() => document.querySelector('.form-container').classList.remove('shake'), 500);
+                return;
+            }
+
+            btn.classList.add('btn-loading');
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem("token", data.token);
+                    localStorage.setItem("user", JSON.stringify(data.user));
+                    showToast("Login successful! Redirecting...", "success");
+                    setTimeout(() => {
+                        window.location.href = "dashboard.html";
+                    }, 800);
+                } else {
+                    showToast(data.message || "Login failed", "error");
+                    btn.classList.remove('btn-loading');
+                }
+            } catch (error) {
+                showToast("Server error. Make sure backend is running.", "error");
+                btn.classList.remove('btn-loading');
+            }
+        }
+
+        // Toggle forms
+        function showRegister() {
+            document.getElementById("login-form").style.display = "none";
+            document.getElementById("register-section").style.display = "block";
+        }
+
+        function showLogin() {
+            document.getElementById("register-section").style.display = "none";
+            document.getElementById("login-form").style.display = "block";
+        }
+
+        // Register
+        async function register() {
+            const name = document.getElementById("regName").value;
+            const email = document.getElementById("regEmail").value;
+            const password = document.getElementById("regPassword").value;
+            const btn = document.getElementById("registerBtn");
+
+            if (!name || !email || !password) {
+                showToast("Please fill in all fields", "error");
+                return;
+            }
+
+            btn.classList.add('btn-loading');
+
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast("Account created! You can now login.", "success");
+                    setTimeout(() => showLogin(), 1000);
+                } else {
+                    showToast(data.message || "Registration failed", "error");
+                }
+            } catch (error) {
+                showToast("Server error. Make sure backend is running.", "error");
+            }
+
+            btn.classList.remove('btn-loading');
+        }
+
+        // Enter key support
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                const loginVisible = document.getElementById('login-form').style.display !== 'none';
+                if (loginVisible) {
+                    login();
+                } else {
+                    register();
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
