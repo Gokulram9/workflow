@@ -57,7 +57,7 @@ const projectSchema = new mongoose.Schema({
     name: { type: String, required: true },
     description: { type: String, default: '' },
     members: [{ type: String }],
-    status: { type: String, enum: ['active', 'completed'], default: 'active' }
+    status: { type: String, enum: ['active', 'testing', 'completed'], default: 'active' }
 }, { timestamps: true });
 
 const notificationSchema = new mongoose.Schema({

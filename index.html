@@ -32,7 +32,8 @@
         /* ========== LEFT PANEL — Branding ========== */
         .brand-panel {
             flex: 1;
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #312e81 100%);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 27, 75, 0.7) 40%, rgba(49, 46, 129, 0.4) 100%),
+                        url('login_workflow_graphic_1774344547072.png') center center / cover no-repeat;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -79,6 +80,13 @@
             position: relative;
             z-index: 2;
             padding: 48px;
+            background: rgba(15, 23, 42, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin: 40px;
+            max-width: 500px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
         }
 
         .brand-logo {
@@ -134,7 +142,7 @@
         .brand-initial {
             font-size: 3.5rem;
             font-weight: 900;
-            background: linear-gradient(135deg, #2f3e46, #4a5c66, #6c7a81);
+            background: linear-gradient(135deg, #ffffff, #6366f1, #a855f7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -587,11 +595,148 @@
                 transform: rotate(360deg);
             }
         }
+
+        /* Success Splash */
+        .login-splash {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 100%);
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            overflow: hidden;
+        }
+
+        .login-splash.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .splash-brand-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .splash-row {
+            display: flex;
+            align-items: baseline;
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .splash-initial {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            transform: translateY(100%);
+            animation: initialSlideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .splash-row:nth-child(2) .splash-initial { animation-delay: 0.1s; }
+        .splash-row:nth-child(3) .splash-initial { animation-delay: 0.2s; }
+
+        @keyframes initialSlideUp {
+            to { transform: translateY(0); }
+        }
+
+        .splash-rest {
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1;
+            width: 0;
+            opacity: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: expandText 0.8s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+        }
+
+        .splash-row:nth-child(1) .splash-rest { animation-delay: 0.7s; }
+        .splash-row:nth-child(2) .splash-rest { animation-delay: 0.8s; }
+        .splash-row:nth-child(3) .splash-rest { animation-delay: 0.9s; }
+
+        @keyframes expandText {
+            to {
+                width: 320px; /* Adjust according to "rganised" or "fficient" word length */
+                opacity: 1;
+                margin-left: 12px;
+            }
+        }
+
+        .splash-status-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards 1.7s;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        .splash-progress {
+            width: 260px;
+            height: 3px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2px;
+            margin-top: 16px;
+            overflow: hidden;
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards 1.7s;
+        }
+
+        .splash-progress-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+        }
     </style>
     <link rel="icon" type="image/png" href="favicon.png">
 </head>
 
 <body>
+    <!-- Success Splash Screen -->
+    <div id="loginSplash" class="login-splash">
+        <div class="splash-brand-container">
+            <div class="splash-row">
+                <span class="splash-initial">H</span>
+                <span class="splash-rest">ardwork</span>
+            </div>
+            <div class="splash-row">
+                <span class="splash-initial">E</span>
+                <span class="splash-rest">fficient</span>
+            </div>
+            <div class="splash-row">
+                <span class="splash-initial">O</span>
+                <span class="splash-rest">rganised</span>
+            </div>
+        </div>
+
+        <div class="splash-status-text">Synchronizing Enterprise Identity</div>
+        <div class="splash-progress">
+            <div id="splashProgressBar" class="splash-progress-bar"></div>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast" class="toast"></div>
 
@@ -774,10 +919,16 @@
                 if (response.ok) {
                     localStorage.setItem("token", data.token);
                     localStorage.setItem("user", JSON.stringify(data.user));
-                    showToast("Login successful! Redirecting...", "success");
+                    
+                    // Show Success Splash
+                    const splash = document.getElementById('loginSplash');
+                    const bar = document.getElementById('splashProgressBar');
+                    splash.classList.add('show');
+                    setTimeout(() => bar.style.width = '100%', 100);
+
                     setTimeout(() => {
                         window.location.href = "dashboard.html";
-                    }, 800);
+                    }, 2400); // More time to see the beautiful expansion
                 } else {
                     showToast(data.message || "Login failed", "error");
                     btn.classList.remove('btn-loading');
